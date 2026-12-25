@@ -9,7 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.10' }
-      - run: unzip -o PixelPaint-source.zip -d project && cd project && gradle build --no-daemon
+      - run: ls -la && unzip -o "$(ls *.zip | head -n1)" -d project && cd project && gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: PixelPaint-jar
